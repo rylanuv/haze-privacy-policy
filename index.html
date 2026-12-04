@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Haze</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --surface: #f7f7f9;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --accent: #2563eb;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #09090b;
+        --surface: #18181b;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --border: #27272a;
+        --accent: #60a5fa;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 2rem 1rem 4rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 2rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .summary-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .summary-box strong {
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    h2 {
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    p, ul {
+      margin: 0 0 1rem;
+    }
+
+    ul {
+      padding-left: 1.35rem;
+    }
+
+    li + li {
+      margin-top: 0.4rem;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background-color: var(--surface);
+      padding: 0.15em 0.35em;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Privacy Policy for Haze</h1>
+      <p class="meta">
+        Package: <code>com.haze.cinematic</code> &middot; Effective Date: December 4, 2026
+      </p>
+    </header>
+
+    <section class="summary-box">
+      <strong>In Short</strong>
+      Haze processes your videos and images entirely on your device. We do not collect, store, track, or share any personal data, media files, or usage analytics.
+    </section>
+
+    <h2>1. Overview</h2>
+    <p>
+      This Privacy Policy describes how <strong>Haze</strong> (<code>com.haze.cinematic</code>) handles information when you use our Android application. Your privacy is important to us, and Haze is designed to work completely offline on your device without collecting personal information.
+    </p>
+
+    <h2>2. Information We Collect</h2>
+    <p>
+      <strong>We do not collect any personal data.</strong> Haze does not require account registration and does not collect, transmit, or store:
+    </p>
+    <ul>
+      <li>Personal identifiers (such as your name, email address, phone number, or device advertising ID).</li>
+      <li>Videos, photos, reference images, or exported media files.</li>
+      <li>Usage analytics, telemetry, crash logs, or diagnostic data.</li>
+      <li>Location data, contacts, or browsing history.</li>
+    </ul>
+
+    <h2>3. On-Device Media Processing</h2>
+    <p>
+      When you import a video or reference image into Haze for color grading, matching, or applying visual effects:
+    </p>
+    <ul>
+      <li>Files are accessed only through Android's system media picker or content URIs that you explicitly select.</li>
+      <li>All color analysis, rendering, and video encoding happen locally on your device.</li>
+      <li>Exported videos are saved directly to your device's local storage.</li>
+      <li>Your media is never uploaded to external servers or shared with third parties.</li>
+    </ul>
+
+    <h2>4. Permissions Used</h2>
+    <p>
+      Haze requests only the minimum permissions necessary to function:
+    </p>
+    <ul>
+      <li>
+        <strong>Storage (<code>WRITE_EXTERNAL_STORAGE</code> on Android 8.0–9.0 / API 26–28 only):</strong> Used solely to save exported videos to your device's media library on older Android versions. On Android 10 (API 29) and newer, Haze uses scoped storage and does not request this permission.
+      </li>
+    </ul>
+    <p>
+      Haze does <strong>not</strong> request internet access (<code>INTERNET</code>) or background network permissions.
+    </p>
+
+    <h2>5. Third-Party Services &amp; SDKs</h2>
+    <p>
+      Haze does not include third-party advertising networks, analytics SDKs, social media trackers, or external cloud services.
+    </p>
+
+    <h2>6. Device Backups</h2>
+    <p>
+      Standard Android Auto Backup may apply to app preferences as configured by your device's operating system and your personal Google account settings. You can manage or disable backups at any time in your Android device settings.
+    </p>
+
+    <h2>7. Children's Privacy</h2>
+    <p>
+      Because Haze does not collect any personal information from any user, we do not knowingly collect personal information from children under the age of 13 (or the applicable age of digital consent in your jurisdiction).
+    </p>
+
+    <h2>8. Changes to This Privacy Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time if the app's features or data practices change. Any updates will be posted on this page with an updated effective date.
+    </p>
+
+    <h2>9. Contact Us</h2>
+    <p>
+      If you have any questions or concerns about this Privacy Policy or Haze, please contact us at:
+    </p>
+    <p>
+      <strong>Developer:</strong> [Haze]<br />
+      <strong>Email:</strong> <a href="mailto:rylpix.app@gmail.com">rylpix.app@gmail.com</a>
+    </p>
+
+    <footer>
+      &copy; 2026 [Haze]. All rights reserved.
+    </footer>
+  </main>
+</body>
+</html>
