@@ -122,68 +122,114 @@
     <header>
       <h1>Privacy Policy for Haze</h1>
       <p class="meta">
-        Package: <code>com.haze.cinematic</code> &middot; Effective Date: December 4, 2026
+        Package: <code>com.haze.cinematic</code> &middot; Effective Date: December 21, 2026
       </p>
     </header>
 
     <section class="summary-box">
       <strong>In Short</strong>
-      Haze processes your videos and images entirely on your device. We do not collect, store, track, or share any personal data, media files, or usage analytics.
+      Haze processes your videos, photos, and AI masks entirely on your device. Optional internet features are limited to Google Sign-In (Firebase Authentication), read-only cloud effect and filter catalog syncing (Cloud Firestore), and Haze Pro subscriptions (Google Play Billing). We do not sell your data, show ads, or upload your media.
     </section>
 
     <h2>1. Overview</h2>
     <p>
-      This Privacy Policy describes how <strong>Haze</strong> (<code>com.haze.cinematic</code>) handles information when you use our Android application. Your privacy is important to us, and Haze is designed to work completely offline on your device without collecting personal information.
+      This Privacy Policy describes how <strong>Haze</strong> (<code>com.haze.cinematic</code>), developed by <strong>Rylpix</strong>, handles information when you use our Android application. Haze is built around on-device color grading, visual effects, and AI-powered segmentation, with optional online features for account sign-in, subscription billing, and effect/filter catalog updates.
     </p>
 
-    <h2>2. Information We Collect</h2>
+    <h2>2. Information We Collect &amp; Process</h2>
+
+    <p><strong>a. Media &amp; Project Data (On-Device Only)</strong></p>
     <p>
-      <strong>We do not collect any personal data.</strong> Haze does not require account registration and does not collect, transmit, or store:
+      Haze does <strong>not</strong> upload your videos, photos, reference images, LUTs, or exported renders to our servers or any third party. All media editing, color analysis, motion stabilization, AI sky/subject segmentation, and video encoding happen locally on your device.
     </p>
     <ul>
-      <li>Personal identifiers (such as your name, email address, phone number, or device advertising ID).</li>
-      <li>Videos, photos, reference images, or exported media files.</li>
-      <li>Usage analytics, telemetry, crash logs, or diagnostic data.</li>
-      <li>Location data, contacts, or browsing history.</li>
+      <li>Imported media is accessed only through Android's system media/file picker or content URIs you open or share with Haze.</li>
+      <li>Projects, saved Looks, imported <code>.cube</code> LUTs, and working caches are stored locally in app-private storage on your device.</li>
+      <li>Exported videos are written directly to your device's local media storage.</li>
     </ul>
 
-    <h2>3. On-Device Media Processing</h2>
+    <p><strong>b. Optional Google Sign-In (Firebase Authentication)</strong></p>
     <p>
-      When you import a video or reference image into Haze for color grading, matching, or applying visual effects:
+      You can use Haze without creating an account. If you choose to sign in via <strong>Settings &rarr; Account &rarr; Sign in with Google</strong>, Haze uses Android Credential Manager and Firebase Authentication to authenticate your Google account and may receive:
     </p>
     <ul>
-      <li>Files are accessed only through Android's system media picker or content URIs that you explicitly select.</li>
-      <li>All color analysis, rendering, and video encoding happen locally on your device.</li>
-      <li>Exported videos are saved directly to your device's local storage.</li>
-      <li>Your media is never uploaded to external servers or shared with third parties.</li>
+      <li>Your Firebase User ID (<code>uid</code>)</li>
+      <li>Your Google display name</li>
+      <li>Your email address</li>
+      <li>Your Google profile photo URL</li>
+    </ul>
+    <p>
+      This account information is used solely to display and manage your signed-in account inside Haze. Haze does not store user profiles or personal media in Cloud Firestore.
+    </p>
+
+    <p><strong>c. In-App Subscriptions (Google Play Billing)</strong></p>
+    <p>
+      If you purchase or restore a <strong>Haze Pro</strong> subscription, transactions are processed exclusively by Google Play Billing. Haze does not collect or have access to your payment card or billing details. Haze receives purchase/entitlement status from Google Play and stores your active entitlement state locally on your device so Pro features work offline.
+    </p>
+
+    <p><strong>d. Voluntary Feedback Emails</strong></p>
+    <p>
+      If you tap <strong>Send Feedback</strong> in Settings, Haze opens your device's email app with a pre-filled draft addressed to <a href="mailto:rylpix.app@gmail.com">rylpix.app@gmail.com</a> containing basic device diagnostics (app version, Android OS version, and device model). Nothing is sent automatically without your review and action.
+    </p>
+
+    <p><strong>e. No Advertising or Behavioral Analytics</strong></p>
+    <p>
+      Haze does <strong>not</strong> include third-party advertising networks, behavioral tracking SDKs, or analytics/crash-reporting trackers, and we do not collect location data, contacts, or browsing history.
+    </p>
+
+    <h2>3. Network Services &amp; Third-Party SDKs</h2>
+    <p>
+      Haze uses the following on-device libraries and Google/Firebase services strictly for core app functionality:
+    </p>
+    <ul>
+      <li>
+        <strong>Firebase Authentication &amp; Google Sign-In (Credential Manager / Google Identity):</strong> Used only when you voluntarily sign in with your Google account. Subject to <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google's Privacy Policy</a>.
+      </li>
+      <li>
+        <strong>Firebase Cloud Firestore &amp; Remote LUT Fetching:</strong> Used in read-only mode to sync public effect and filter catalog metadata (<code>cloud_effects</code> and <code>cloud_filters</code>) and download remote <code>.cube</code> filter LUT files, which are cached locally for offline use. No user data is written to Cloud Firestore.
+      </li>
+      <li>
+        <strong>Google Play Billing Library:</strong> Used to display subscription plans, process Haze Pro purchases, and restore entitlements via Google Play.
+      </li>
+      <li>
+        <strong>ONNX Runtime &amp; Bundled AI Models:</strong> Runs sky segmentation, portrait/subject segmentation, and person detection models entirely offline on your device without transmitting images or frames over the network.
+      </li>
     </ul>
 
     <h2>4. Permissions Used</h2>
     <p>
-      Haze requests only the minimum permissions necessary to function:
+      Haze requests only the permissions necessary to provide its features:
     </p>
     <ul>
       <li>
-        <strong>Storage (<code>WRITE_EXTERNAL_STORAGE</code> on Android 8.0–9.0 / API 26–28 only):</strong> Used solely to save exported videos to your device's media library on older Android versions. On Android 10 (API 29) and newer, Haze uses scoped storage and does not request this permission.
+        <strong>Network Access (<code>INTERNET</code>):</strong> Used for optional Google Sign-In / Firebase Authentication, syncing the read-only cloud effects &amp; filters catalog, downloading remote filter LUTs, and connecting to Google Play Billing.
+      </li>
+      <li>
+        <strong>Google Play Billing (<code>com.android.vending.BILLING</code>):</strong> Used to offer and restore Haze Pro in-app subscriptions through Google Play.
+      </li>
+      <li>
+        <strong>Storage (<code>WRITE_EXTERNAL_STORAGE</code> on Android 8.0&ndash;9.0 / API 26&ndash;28 only):</strong> Used solely to save exported videos to your device's media library on older Android versions. On Android 10 (API 29) and newer, Haze uses scoped storage and does not request this permission.
       </li>
     </ul>
-    <p>
-      Haze does <strong>not</strong> request internet access (<code>INTERNET</code>) or background network permissions.
-    </p>
 
-    <h2>5. Third-Party Services &amp; SDKs</h2>
-    <p>
-      Haze does not include third-party advertising networks, analytics SDKs, social media trackers, or external cloud services.
-    </p>
+    <h2>5. Data Retention &amp; Account Deletion</h2>
+    <ul>
+      <li>
+        <strong>On-Device Data:</strong> Projects, Looks, imported LUTs, and cached catalogs remain on your device until you delete them in the app, clear app data, or uninstall Haze.
+      </li>
+      <li>
+        <strong>Account Deletion:</strong> If you signed in with Google, you can permanently delete your Haze authentication account at any time inside the app via <strong>Settings &rarr; Account &rarr; Delete account</strong>, or by emailing <a href="mailto:rylpix.app@gmail.com">rylpix.app@gmail.com</a>. Deleting your account removes your Firebase Authentication record, though active Google Play subscriptions must be managed or cancelled separately in Google Play.
+      </li>
+    </ul>
 
     <h2>6. Device Backups</h2>
     <p>
-      Standard Android Auto Backup may apply to app preferences as configured by your device's operating system and your personal Google account settings. You can manage or disable backups at any time in your Android device settings.
+      Standard Android Auto Backup and device-to-device transfer may back up app preferences and local app data as configured by your device's operating system and your personal Google account settings. You can manage or disable backups at any time in your Android device settings.
     </p>
 
     <h2>7. Children's Privacy</h2>
     <p>
-      Because Haze does not collect any personal information from any user, we do not knowingly collect personal information from children under the age of 13 (or the applicable age of digital consent in your jurisdiction).
+      Haze is not directed to children under the age of 13 (or the applicable age of digital consent in your jurisdiction), and we do not knowingly collect personal information from children. If you believe a child has provided personal information via optional sign-in or email support, please contact us so we can delete it.
     </p>
 
     <h2>8. Changes to This Privacy Policy</h2>
@@ -193,15 +239,15 @@
 
     <h2>9. Contact Us</h2>
     <p>
-      If you have any questions or concerns about this Privacy Policy or Haze, please contact us at:
+      If you have any questions, privacy requests, or concerns about this Privacy Policy or Haze, please contact us at:
     </p>
     <p>
-      <strong>Developer:</strong> [Haze]<br />
+      <strong>Developer:</strong> Rylpix<br />
       <strong>Email:</strong> <a href="mailto:rylpix.app@gmail.com">rylpix.app@gmail.com</a>
     </p>
 
     <footer>
-      &copy; 2026 [Haze]. All rights reserved.
+      &copy; 2026 Rylpix. All rights reserved.
     </footer>
   </main>
 </body>
